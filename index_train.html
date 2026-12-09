@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<head>
+
+    <title>Button</title>
+    <style>
+
+        .btn.active {
+            background-color: green;
+            color: white;
+        }
+
+
+        .done {
+            text-decoration: line-through;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<ul id="task-list"></ul>
+
+<button class="btn">send</button>
+
+<input type="text" id="task-input" placeholder="Введите задачу">
+ 
+<script>
+    const btn = document.querySelector('.btn')
+
+
+    const tasksList = document.querySelector('#task-list')
+
+
+    btn.addEventListener('click', (event) => { 
+
+        const input = document.querySelector('#task-input')
+        console.log(input.value)
+        
+
+        const li = document.createElement('li')
+        li.textContent = input.value
+
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = '×';
+        deleteButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            li.remove();
+        })
+
+        li.appendChild(deleteButton);
+        tasksList.appendChild(li)
+        
+        console.log(event.target)
+        
+        btn.classList.toggle('active')
+        
+        if (btn.classList.contains('active')) {
+            btn.textContent = 'sent'
+        }
+        else{
+            btn.textContent = 'send'
+        }
+
+        input.value = ''
+    })
+
+
+    tasksList.addEventListener('click', (event) => {
+        console.log(event.target)
+            
+        if (event.target.tagName === 'LI') {
+            event.target.classList.toggle('done')
+        }    
+    })
+
+</script>
+
+</body>
